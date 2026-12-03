@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MORU · ShopMate 데모</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 레이아웃: 왼쪽은 평범한 쇼핑몰, 오른쪽은 상담 창. 상담 창의 '근거'는 형광펜(연두)으로 칠한다. */
+:root {
+  --bg: #eef1ee; --panel: #ffffff; --ink: #17211c; --muted: #5d6b64; --line: #d7ded9;
+  --brand: #1c5d47; --brand-soft: #e2efe9; --hl: #d9f15a; --warn: #b3541e; --warn-soft: #fbe9dc;
+  --shadow: 0 1px 2px rgba(23,33,28,.06), 0 10px 30px -18px rgba(23,33,28,.35);
+  --f: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --m: "IBM Plex Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 440px; height: 100%; }
+
+/* ---- 상점 ---- */
+.store { overflow-y: auto; padding: 28px clamp(16px, 3vw, 40px) 48px; }
+.top { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.logo { font-weight: 700; font-size: 30px; letter-spacing: .14em; }
+.logo i { font-style: normal; background: linear-gradient(transparent 55%, var(--hl) 55%); }
+.tag { color: var(--muted); font-size: 14px; }
+.demo-note { margin-left: auto; font-size: 12px; color: var(--muted); border: 1px dashed var(--line); padding: 2px 10px; border-radius: 999px; }
+.cats { display: flex; gap: 8px; flex-wrap: wrap; margin: 22px 0 16px; }
+.cats button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 14px; font-size: 14px; }
+.cats button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0; text-align: left; display: flex; flex-direction: column; overflow: hidden; }
+.card:hover { border-color: var(--brand); }
+.thumb { height: 96px; display: flex; align-items: flex-end; justify-content: space-between; padding: 10px 12px; background: var(--brand-soft); }
+.thumb b { font-size: 34px; line-height: 1; font-weight: 700; color: var(--brand); opacity: .55; }
+.sw { display: flex; gap: 4px; } .sw span { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); }
+.info { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.info .nm { font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+.info .ds { font-size: 12.5px; color: var(--muted); line-height: 1.45; flex: 1; }
+.info .pr { display: flex; justify-content: space-between; align-items: baseline; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.info .pr b { font-size: 16px; }
+.st { font-size: 12px; color: var(--muted); } .st.out { color: var(--warn); font-weight: 600; }
+.ask { font-size: 12px; color: var(--brand); margin-top: 4px; }
+
+/* ---- 상담 창 ---- */
+.chat { background: var(--panel); border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.chat-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+.chat-head b { font-size: 16px; }
+.pill { margin-left: auto; font: 500 11.5px var(--m); padding: 2px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
+.pill.off { background: var(--warn-soft); color: var(--warn); }
+.log { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.msg { max-width: 92%; display: flex; flex-direction: column; gap: 6px; }
+.msg.me { align-self: flex-end; }
+.bubble { padding: 9px 13px; border-radius: 14px; background: var(--bg); white-space: pre-wrap; word-break: break-word; }
+.me .bubble { background: var(--ink); color: #fff; border-bottom-right-radius: 4px; }
+.bot .bubble { border-bottom-left-radius: 4px; }
+.bubble sup { font: 500 10.5px var(--m); background: var(--hl); color: var(--ink); padding: 0 4px; border-radius: 3px; margin-left: 1px; vertical-align: 2px; }
+.cursor::after { content: "▍"; animation: blink 1s steps(2) infinite; color: var(--brand); }
+@keyframes blink { 50% { opacity: 0; } }
+.srcs { display: flex; flex-wrap: wrap; gap: 6px; }
+.src { font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; background: var(--panel); max-width: 100%; }
+.src.cited { background: linear-gradient(transparent 50%, var(--hl) 50%); border-color: var(--ink); }
+.src i { font: 500 10.5px var(--m); font-style: normal; color: var(--muted); margin-right: 4px; }
+details.trace { font-size: 12.5px; color: var(--muted); }
+details.trace summary { cursor: pointer; width: fit-content; }
+.steps { margin: 6px 0 0; padding: 10px 12px; background: var(--bg); border-radius: 8px; display: flex; flex-direction: column; gap: 7px; color: var(--ink); }
+.step { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
+.step .nm { font-weight: 600; } .step .ms { font: 12px var(--m); font-variant-numeric: tabular-nums; }
+.step .bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.step .bar span { display: block; height: 100%; background: var(--brand); }
+.step .kv { grid-column: 1 / -1; font: 11.5px/1.5 var(--m); color: var(--muted); word-break: break-all; }
+.bad { color: var(--warn); font-weight: 600; }
+.sugg { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 18px 10px; }
+.sugg button { font-size: 12.5px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 11px; }
+.sugg button:hover { border-color: var(--brand); color: var(--brand); }
+form { display: flex; gap: 8px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+form input { flex: 1; min-width: 0; font: inherit; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+form button { border: 0; background: var(--brand); color: #fff; border-radius: 999px; padding: 0 18px; font-weight: 600; }
+form button:disabled { opacity: .5; cursor: default; }
+@media (max-width: 900px) { .app { grid-template-columns: 1fr; height: auto; } .store { overflow: visible; } .chat { border-left: 0; border-top: 1px solid var(--line); height: 80vh; } }
+@media (prefers-reduced-motion: reduce) { .cursor::after { animation: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="store">
+    <div class="top">
+      <span class="logo"><i>MORU</i></span>
+      <span class="tag">일하는 자리와 쉬는 자리를 위한 물건</span>
+      <span class="demo-note">가상의 쇼핑몰 · 결제되지 않습니다</span>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="카테고리"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <aside class="chat" aria-label="AI 상담">
+    <div class="chat-head"><b>모루 상담</b><span class="tag">상품 · 정책 · 주문</span><span class="pill" id="pill">연결 중</span></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="sugg" id="sugg"></div>
+    <form id="form">
+      <input id="q" autocomplete="off" placeholder="예) 5만원 이하 조명 있어요?" aria-label="질문 입력">
+      <button id="send">보내기</button>
+    </form>
+  </aside>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const won = n => n.toLocaleString("ko-KR") + "원";
+const SWATCH = { 화이트: "#fff", 블랙: "#222", 월넛: "#6b4a34", 오크: "#c9a674", 그레이: "#9aa0a3", 아이보리: "#f1ead9", 올리브: "#6f7a45", 차콜: "#3c4043",
+  내추럴: "#dccfb6", 옐로: "#f1d24b", 민트: "#9ad8c5", 카멜: "#b98a52", 실버: "#c9ccce", 스페이스그레이: "#5c6064", 세이지: "#a9b8a0", 클리어: "#e9f3f5",
+  베이지: "#e2d5bd", 매트블랙: "#2b2b2b", 테라코타: "#c2714f" };
+const SUGGEST = ["스탠딩 데스크 1400 재고 있나요?", "그거 조립 어려워요?", "5만원 이하 조명 뭐 있어요?", "단순 변심 반품 배송비는요?", "MR-240917 어디쯤 왔어요?", "오늘 날씨 어때?"];
+let products = [], cat = "전체", busy = false;
+
+function renderStore() {
+  const cats = ["전체", ...new Set(products.map(p => p.category))];
+  $("#cats").innerHTML = cats.map(c => `<button aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#grid").innerHTML = products.filter(p => cat === "전체" || p.category === cat).map(p => `
+    <button class="card" data-name="${esc(p.name)}" title="이 상품에 대해 물어보기">
+      <div class="thumb"><b>${esc(p.category[0])}</b><div class="sw">${p.colors.map(c => `<span style="background:${SWATCH[c] || "#ccc"}" title="${esc(c)}"></span>`).join("")}</div></div>
+      <div class="info"><span class="nm">${esc(p.name)}</span><span class="ds">${esc(p.desc)}</span>
+        <div class="pr"><b>${won(p.price)}</b><span class="st${p.stock ? "" : " out"}">${p.stock ? "재고 " + p.stock : "품절"}</span></div>
+        <span class="ask">상담원에게 물어보기 →</span></div>
+    </button>`).join("");
+}
+$("#cats").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { cat = b.dataset.c; renderStore(); } });
+$("#grid").addEventListener("click", e => { const b = e.target.closest(".card"); if (b) ask(`${b.dataset.name} 어떤 상품이에요?`); });
+
+function addMsg(who, html) {
+  const el = document.createElement("div");
+  el.className = "msg " + who;
+  el.innerHTML = html;
+  $("#log").appendChild(el);
+  $("#log").scrollTop = $("#log").scrollHeight;
+  return el;
+}
+const cite = t => esc(t).replace(/\[(\d+)\]/g, "<sup>$1</sup>");
+
+function traceHTML(plan, done) {
+  const steps = done ? done.steps : plan.steps, max = Math.max(...steps.map(s => s.ms), 1);
+  const rows = steps.map(s => {
+    const { name, ms, ...rest } = s;
+    const kv = Object.entries(rest).map(([k, v]) => `${k}=${typeof v === "object" ? JSON.stringify(v) : v}`).join("  ");
+    const w = Math.max(3, Math.log10(1 + ms) / Math.log10(1 + max) * 100);
+    return `<div class="step"><span class="nm">${esc(name)}</span><span class="ms">${ms} ms</span><div class="bar"><span style="width:${w}%"></span></div>${kv ? `<span class="kv">${esc(kv)}</span>` : ""}</div>`;
+  }).join("");
+  const guard = done && done.guard ? (done.guard.ok ? ` · 숫자 ${done.guard.checked}개 검증 통과` : ` · <span class="bad">근거 없는 숫자 ${esc(done.guard.unsupported.join(", "))} → 답 교체</span>`) : "";
+  return `<details class="trace"><summary>처리 과정 보기 · 의도 ${esc(plan.intent)} (${(plan.confidence * 100).toFixed(0)}%)${done ? ` · ${done.total_ms} ms · ${esc(done.mode)}` : ""}${guard}</summary><div class="steps">${rows}</div></details>`;
+}
+
+async function ask(text) {
+  if (busy || !text.trim()) return;
+  busy = true; $("#send").disabled = true; $("#q").value = "";
+  addMsg("me", `<div class="bubble">${esc(text)}</div>`);
+  const el = addMsg("bot", `<div class="bubble cursor"></div>`);
+  const bubble = el.querySelector(".bubble");
+  let plan = null, buf = "";
+  try {
+    const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text }) });
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let pending = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      pending += dec.decode(value, { stream: true });
+      const parts = pending.split("\n\n"); pending = parts.pop();
+      for (const part of parts) {
+        if (!part.startsWith("data: ")) continue;
+        const ev = JSON.parse(part.slice(6));
+        if (ev.type === "plan") plan = ev;
+        else if (ev.type === "token") { buf += ev.t; bubble.innerHTML = cite(buf); }
+        else if (ev.type === "replace") { buf = ev.answer; bubble.innerHTML = cite(buf); }
+        else if (ev.type === "done") {
+          bubble.classList.remove("cursor"); bubble.innerHTML = cite(ev.answer);
+          const srcs = plan.sources.map(s => `<span class="src${ev.cited.includes(s.n) ? " cited" : ""}" title="${esc(s.text)}"><i>${s.n}</i>${esc(s.title)}</span>`).join("");
+          el.insertAdjacentHTML("beforeend", (srcs ? `<div class="srcs" aria-label="근거">${srcs}</div>` : "") + traceHTML(plan, ev));
+        }
+        $("#log").scrollTop = $("#log").scrollHeight;
+      }
+    }
+  } catch (e) {
+    bubble.classList.remove("cursor");
+    bubble.innerHTML = `<span class="bad">서버에 연결하지 못했습니다.</span> 터미널에서 <code>python -m shopmate.server</code> 가 실행 중인지 확인해 주세요.`;
+  }
+  busy = false; $("#send").disabled = false; $("#q").focus();
+}
+$("#form").addEventListener("submit", e => { e.preventDefault(); ask($("#q").value); });
+$("#sugg").innerHTML = SUGGEST.map(s => `<button type="button">${esc(s)}</button>`).join("");
+$("#sugg").addEventListener("click", e => { if (e.target.tagName === "BUTTON") ask(e.target.textContent); });
+
+(async () => {
+  products = await (await fetch("/api/products")).json();
+  renderStore();
+  const st = await (await fetch("/api/status")).json();
+  $("#pill").textContent = st.llm ? st.llm.replace("ollama:", "로컬 LLM ") : "추출형 모드 (LLM 없음)";
+  $("#pill").classList.toggle("off", !st.llm);
+  addMsg("bot", `<div class="bubble">안녕하세요, MORU 상담원이에요. 상품, 배송·반품 정책, 주문 상태를 물어보세요. 답마다 어떤 자료를 근거로 했는지 <sup>1</sup> 처럼 표시하고, 아래 '처리 과정 보기'에서 제가 어떻게 답을 만들었는지 볼 수 있어요.</div>`);
+})();
+</script>
+</body>
+</html>

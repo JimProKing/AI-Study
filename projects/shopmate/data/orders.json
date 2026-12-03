@@ -1,0 +1,10 @@
+[
+ {"order_id": "MR-240917", "customer": "데모 고객", "status": "배송 중", "ordered_at": "2026-11-30",
+  "items": [{"id": "L-301", "qty": 1}, {"id": "A-501", "qty": 1}], "carrier": "한빛택배", "tracking": "5512-0098-3321", "eta": "2026-12-05"},
+ {"order_id": "MR-240921", "customer": "데모 고객", "status": "상품 준비 중", "ordered_at": "2026-12-03",
+  "items": [{"id": "D-101", "qty": 1}], "carrier": "화물", "tracking": null, "eta": "2026-12-10"},
+ {"order_id": "MR-240803", "customer": "데모 고객", "status": "배송 완료", "ordered_at": "2026-11-12",
+  "items": [{"id": "C-201", "qty": 1}], "carrier": "한빛택배", "tracking": "5512-0071-1180", "eta": "2026-11-15", "delivered_at": "2026-11-15"},
+ {"order_id": "MR-240655", "customer": "데모 고객", "status": "반품 접수", "ordered_at": "2026-10-28",
+  "items": [{"id": "B-602", "qty": 2}], "carrier": "한빛택배", "tracking": "5512-0044-9027", "eta": "2026-10-31", "delivered_at": "2026-10-30"}
+]
