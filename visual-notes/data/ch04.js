@@ -38,7 +38,7 @@ BOOK.add({
         k.arrow(193, 96, 193, 124),
         k.cells(120, 128, [0, 1, 0, 0, 1, 1, 0, "…"], { cw: 26, hi: [1, 4, 5] }),
         k.text(120, 174, "리뷰에 있는 단어 자리만 1", { size: 12, color: "muted" }),
-        k.red(380, 150, "손실 = binary_crossentropy\n옵티마이저 = rmsprop", { size: 17 }),
+        k.red(380, 150, "손실 = binary_crossentropy\n옵티마이저 = adam", { size: 17 }),
       ] },
       pts: [
         "· ==IMDB==: 영화 리뷰 5만 개 (훈련 2.5만 / 테스트 2.5만), 긍정 vs 부정",

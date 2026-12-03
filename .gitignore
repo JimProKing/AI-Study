@@ -1,6 +1,12 @@
 # 책 파일 (저작권 — 절대 업로드 금지)
 *.pdf
 *.epub
+# 예외: 직접 쓴 완독 가이드 PDF
+!guide/dist/keras-deep-learning-study-guide.pdf
+
+# 가이드 빌드 중간 산출물
+guide/.cache/
+guide/dist/preview.pdf
 
 # Python / 가상환경
 venv/
@@ -14,6 +20,7 @@ __pycache__/
 # 데이터·모델 (용량 큼)
 data/
 !visual-notes/data/
+!projects/shopmate/data/
 datasets/
 *.h5
 *.keras
@@ -32,3 +39,7 @@ CLAUDE.local.md
 
 # 연구 일지 원본 (로컬에만 보관)
 LOG.md
+
+# ShopMate: 처음 실행할 때 만들어지는 분류기 가중치
+projects/shopmate/artifacts/
+.pytest_cache/

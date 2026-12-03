@@ -22,7 +22,7 @@ BOOK.add({
       ] },
       pts: [
         "· ==MNIST==: 28×28 손글씨 숫자 → 0~9 클래스 10개 (훈련 6만 장, 테스트 1만 장)",
-        "· 컴파일 3요소 ① ==옵티마이저== `rmsprop` ② ==손실 함수== `sparse_categorical_crossentropy` ③ ==지표== `accuracy`",
+        "· 컴파일 3요소 ① ==옵티마이저== `adam` ② ==손실 함수== `sparse_categorical_crossentropy` ③ ==지표== `accuracy`",
         "· `model.fit(train_images, train_labels, epochs=5, batch_size=128)`",
         "· 훈련 정확도 98.9% > 테스트 97.8% → 이 차이가 ==과대적합== (5장에서 자세히)",
       ],
