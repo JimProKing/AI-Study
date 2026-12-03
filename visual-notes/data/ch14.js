@@ -6,6 +6,7 @@ BOOK.add({
   cards: [
     {
       id: "14.2-tokenize", sec: "14.2", title: "토큰화",
+      mine: { img: "my-notes/tokenize.jpg", date: "2026-12-01" },
       fig: { h: 238, alt: "표준화, 분할, 인덱싱 3단계와 문자, 단어, 부분 단어 토큰화 비교", f: k => [
         k.flow(16, [
           { t: "원본 텍스트", shape: "oval" },
@@ -17,8 +18,8 @@ BOOK.add({
         ...[["\"I like Cats!\"", 80], ["\"i like cats\"", 230], ["[i] [like] [cats]", 380], ["[3, 27, 152]", 530]].map(([t, x]) => k.ctext(x, 88, t, { mono: true, size: 12 })),
         k.text(20, 130, "분할 방법 3가지 (예: unbelievable)", { bold: true, size: 13 }),
         k.text(20, 160, "문자", { size: 13 }), k.cells(110, 146, ["u", "n", "b", "e", "l", "i", "…"], { cw: 28, size: 12, mono: true }),
-        k.text(20, 196, "단어", { size: 13 }), k.cells(110, 182, ["unbelievable"], { cw: 140, size: 12, mono: true }),
-        k.text(380, 196, "부분 단어", { size: 13, bold: true }), k.cells(460, 182, ["un", "believ", "able"], { cw: 76, size: 12, mono: true, fill: "yellow" }),
+        k.text(20, 196, "단어", { size: 13 }), k.cells(110, 182, ["unbelievable"], { cw: 140, ch: 28, size: 12, mono: true }),
+        k.text(380, 196, "부분 단어", { size: 13, bold: true }), k.cells(460, 182, ["un", "believ", "able"], { cw: 76, ch: 28, size: 12, mono: true, fill: "yellow" }),
         k.red(380, 154, "요즘 언어 모델의 대세", { size: 17 }),
       ] },
       pts: [
@@ -31,6 +32,7 @@ BOOK.add({
     },
     {
       id: "14.3-set-vs-seq", sec: "14.3~14.5", title: "집합 모델 vs 시퀀스 모델",
+      mine: { img: "my-notes/set-vs-seq.jpg", date: "2026-12-01" },
       fig: { h: 228, alt: "단어 집합으로 보는 BoW와 순서대로 보는 시퀀스 모델 비교와 IMDB 정확도", f: k => [
         k.box(20, 14, 340, 40, "집합 모델 (BoW)", { fill: "yellow", bold: true }),
         k.box(60, 70, 260, 100, "", { r: 34 }),
@@ -52,6 +54,7 @@ BOOK.add({
     },
     {
       id: "14.5-embedding", sec: "14.5.2", title: "단어 임베딩",
+      mine: { img: "my-notes/embedding.jpg", date: "2026-12-01" },
       fig: { h: 240, alt: "임베딩 공간에서 고양이→호랑이, 개→늑대가 같은 방향의 벡터로 표현된다", f: k => [
         k.plot(40, 20, 340, 190, { pts: [[0.2, 0.3, "고양이", "mint", 6], [0.2, 0.75, "호랑이", "mint", 6], [0.6, 0.3, "개", "orange", 6], [0.6, 0.75, "늑대", "orange", 6]] }),
         k.arrow(108, 147, 108, 76, { color: "red" }), k.arrow(244, 147, 244, 76, { color: "red" }),

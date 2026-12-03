@@ -6,6 +6,7 @@ BOOK.add({
   cards: [
     {
       id: "12.1-two-vs-one", sec: "12.1", title: "2단계 vs 1단계 탐지기",
+      mine: { img: "my-notes/detectors.jpg", date: "2026-11-25" },
       fig: { h: 214, alt: "R-CNN은 영역 제안 후 분류하는 2단계, YOLO와 RetinaNet은 한 번에 예측하는 1단계", f: k => [
         k.text(20, 40, "2단계", { bold: true, size: 15 }), k.text(20, 60, "R-CNN", { size: 12, color: "muted", mono: true }),
         k.flow(20, [
@@ -31,6 +32,7 @@ BOOK.add({
     },
     {
       id: "12.2-yolo", sec: "12.2", title: "YOLO 모델",
+      mine: { img: "my-notes/yolo.jpg", date: "2026-11-25" },
       fig: { h: 232, alt: "이미지를 그리드로 나누고 셀마다 상자와 신뢰도, 클래스 확률을 예측한다", f: k => [
         k.box(20, 20, 180, 180, "", { fill: "orange" }),
         k.grid(20, 20, 4, 4, null, { cw: 45, fill: "none", thin: true, hi: [5], hic: "yellow" }),
@@ -53,6 +55,7 @@ BOOK.add({
     },
     {
       id: "12.3-retinanet", sec: "12.3", title: "RetinaNet과 특성 피라미드",
+      mine: { img: "my-notes/retinanet.jpg", date: "2026-11-25" },
       fig: { h: 216, alt: "여러 층의 특성 맵을 합쳐 다양한 크기의 물체를 찾는 특성 피라미드 네트워크", f: k => {
         const out = [];
         [[40, 150], [90, 110], [130, 76], [162, 48]].forEach(([x, h], i) => out.push(k.box(x, 110 - h / 2, 32, h, "", { fill: "blue", r: 1 })));

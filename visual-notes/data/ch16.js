@@ -13,6 +13,7 @@ BOOK.add({
   cards: [
     {
       id: "16.2-mini-gpt", sec: "16.2", title: "미니 GPT",
+      mine: { img: "my-notes/mini-gpt.jpg", date: "2026-12-01" },
       fig: { h: 226, alt: "토큰 임베딩과 위치 임베딩을 디코더 블록 여러 개에 통과시켜 다음 토큰을 예측한다", f: k => [
         k.box(20, 186, 200, 34, "토큰 + 위치 임베딩", { size: 13 }),
         k.arrow(120, 184, 120, 174),
@@ -34,6 +35,7 @@ BOOK.add({
     },
     {
       id: "16.2-sampling", sec: "16.2.4", title: "샘플링 전략",
+      mine: { img: "my-notes/sampling.jpg", date: "2026-12-01" },
       fig: { h: 222, alt: "그리디 서치, 랜덤 샘플링, 탑-K 샘플링이 다음 토큰을 고르는 방식 비교", f: k => [
         k.bars(40, 30, 180, 90, [.08, .5, .2, .12, .06, .04], { hi: [1] }),
         k.ctext(130, 146, "① 그리디 서치", { bold: true, size: 14, u: true }), k.ctext(130, 170, "늘 1등만 → 반복적", { size: 12, color: "muted" }),
@@ -52,6 +54,7 @@ BOOK.add({
     },
     {
       id: "16.3-instruct-lora", sec: "16.3", title: "지시 미세 튜닝과 LoRA",
+      mine: { img: "my-notes/instruct-lora.jpg", date: "2026-12-01" },
       fig: { h: 230, alt: "사전 훈련 LLM을 지시-응답 쌍으로 미세 튜닝하고, LoRA는 원래 가중치를 고정한 채 작은 저랭크 행렬만 학습한다", f: k => [
         k.box(20, 30, 150, 50, "사전 훈련 LLM", { fill: "mint", sub: "예: 젬마" }),
         k.arrow(172, 55, 212, 55),
@@ -75,6 +78,7 @@ BOOK.add({
     },
     {
       id: "16.4-advanced", sec: "16.4", title: "RLHF · RAG · 추론 모델",
+      mine: { img: "my-notes/rlhf-rag.jpg", date: "2026-12-01" },
       fig: { h: 236, alt: "사람 선호로 보상 모델을 만드는 RLHF, 검색 결과를 프롬프트에 넣는 RAG, 단계별 풀이를 쓰는 추론 모델", f: k => [
         k.box(20, 14, 230, 36, "① RLHF", { fill: "yellow", bold: true }),
         k.box(20, 58, 230, 30, "응답 순위 (사람 선호)", { size: 12 }), k.arrow(135, 90, 135, 104),

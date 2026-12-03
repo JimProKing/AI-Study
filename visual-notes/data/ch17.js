@@ -6,6 +6,7 @@ BOOK.add({
   cards: [
     {
       id: "17.1-vae", sec: "17.1", title: "잠재 공간과 변분 오토인코더 (VAE)",
+      mine: { img: "my-notes/vae.jpg", date: "2026-12-01" },
       fig: { h: 236, alt: "인코더가 평균과 로그 분산을 내고, 샘플링한 z를 디코더가 이미지로 복원한다", f: k => [
         k.oval(60, 80, 48, 26, "이미지"), k.arrow(110, 80, 140, 80),
         k.box(144, 55, 100, 50, "인코더", { fill: "mint" }),
@@ -29,6 +30,7 @@ BOOK.add({
     },
     {
       id: "17.2-diffusion", sec: "17.2", title: "디퓨전 모델",
+      mine: { img: "my-notes/diffusion.jpg", date: "2026-12-01" },
       fig: { h: 232, alt: "깨끗한 이미지에 잡음을 점점 더하고, 모델은 반대로 잡음을 조금씩 걷어내 이미지를 만든다", f: k => {
         const out = [];
         const n = [0, 0.3, 0.6, 1];
@@ -55,6 +57,7 @@ BOOK.add({
     },
     {
       id: "17.3-text-to-image", sec: "17.3", title: "텍스트-투-이미지 모델",
+      mine: { img: "my-notes/text-to-image.jpg", date: "2026-12-02" },
       fig: { h: 226, alt: "프롬프트를 텍스트 임베딩으로 바꿔 디퓨전에 넣고, 두 임베딩 사이를 보간하면 이미지가 부드럽게 변한다", f: k => [
         k.box(20, 30, 170, 44, "\"빨간 모자 쓴 고양이\"", { size: 12 }),
         k.arrow(192, 52, 226, 52),

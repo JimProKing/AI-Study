@@ -6,6 +6,7 @@ BOOK.add({
   cards: [
     {
       id: "11.1-tasks", sec: "11.1", title: "컴퓨터 비전 작업",
+      mine: { img: "my-notes/cv-tasks.jpg", date: "2026-11-26" },
       fig: { h: 214, alt: "이미지 분류는 라벨, 이미지 분할은 픽셀별 영역, 객체 탐지는 사각형 상자를 낸다", f: k => {
         const scene = (x) => [
           k.box(x, 30, 200, 130, ""),
@@ -32,6 +33,7 @@ BOOK.add({
     },
     {
       id: "11.2-seg-model", sec: "11.2", title: "밑바닥부터 분할 모델",
+      mine: { img: "my-notes/seg-model.jpg", date: "2026-11-26" },
       fig: { h: 222, alt: "스트라이드 합성곱으로 압축하고 전치 합성곱으로 원래 크기의 마스크로 되돌린다", f: k => {
         const enc = [[20, 140], [80, 104], [134, 72], [182, 48]], dec = [[490, 48], [538, 72], [592, 104], [652, 140]];
         const out = [];
@@ -53,6 +55,7 @@ BOOK.add({
     },
     {
       id: "11.3-sam", sec: "11.3", title: "SAM (Segment Anything)",
+      mine: { img: "my-notes/sam.jpg", date: "2026-11-26" },
       fig: { h: 226, alt: "이미지 인코더, 프롬프트 인코더, 마스크 디코더로 이뤄진 SAM", f: k => [
         k.box(20, 30, 120, 70, "", { fill: "orange" }), k.ctext(80, 116, "이미지", { size: 12, color: "muted" }),
         k.arrow(142, 65, 186, 65),

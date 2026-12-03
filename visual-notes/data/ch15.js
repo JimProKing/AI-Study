@@ -13,6 +13,7 @@ BOOK.add({
   cards: [
     {
       id: "15.1-language-model", sec: "15.1", title: "언어 모델",
+      mine: { img: "my-notes/language-model.jpg", date: "2026-12-01" },
       fig: { h: 222, alt: "앞 문자들을 보고 다음 문자의 확률을 예측하고, 뽑은 문자를 다시 넣어 텍스트를 생성한다", f: k => [
         k.cells(20, 40, ["T", "o", " ", "b", "e", " ", "o", "r", " ", "n", "o", "t", " ", "t", "o", " ", "b"], { cw: 22, size: 12, mono: true }),
         k.arrow(400, 57, 440, 57),
@@ -33,6 +34,7 @@ BOOK.add({
     },
     {
       id: "15.2-seq2seq", sec: "15.2", title: "시퀀스-투-시퀀스 (영어 → 스페인어)",
+      mine: { img: "my-notes/seq2seq.jpg", date: "2026-12-01" },
       fig: { h: 216, alt: "인코더가 영어 문장을 읽고 디코더가 스페인어 문장을 한 토큰씩 만든다", f: k => [
         k.oval(70, 70, 56, 24, "영어 문장"), k.arrow(128, 70, 146, 70),
         k.box(150, 40, 200, 60, "인코더", { fill: "mint", sub: "소스 시퀀스 표현" }),
@@ -52,6 +54,7 @@ BOOK.add({
     },
     {
       id: "15.3-attention", sec: "15.3.1", title: "점곱 어텐션",
+      mine: { img: "my-notes/attention.jpg", date: "2026-12-01" },
       fig: { h: 236, alt: "station이 문장의 다른 단어들을 얼마나 참고하는지 선 굵기로 보여준다", f: k => {
         const words = ["the", "train", "left", "the", "station", "on", "time"], w = [0.05, 0.9, 0.2, 0.05, 1, 0.1, 0.15];
         const out = [];
@@ -76,6 +79,7 @@ BOOK.add({
     },
     {
       id: "15.3-transformer-blocks", sec: "15.3.2~15.3.5", title: "트랜스포머 인코더 · 디코더 블록",
+      mine: { img: "my-notes/transformer-blocks.jpg", date: "2026-12-01" },
       fig: { h: 262, alt: "어텐션, Add와 층 정규화, 피드포워드, Add와 층 정규화로 이뤄진 블록", f: k => [
         k.box(200, 214, 280, 34, "입력 (토큰 + 위치 임베딩)", { size: 13 }),
         k.box(200, 160, 280, 32, "멀티 헤드 어텐션", { fill: "yellow", bold: true }),
@@ -100,6 +104,7 @@ BOOK.add({
     },
     {
       id: "15.4-pretrained", sec: "15.4", title: "사전 훈련된 트랜스포머로 분류",
+      mine: { img: "my-notes/pretrained-transformer.jpg", date: "2026-12-01" },
       fig: { h: 222, alt: "마스크드 언어 모델로 인코더를 사전 훈련하고 IMDB 분류에 미세 튜닝한다", f: k => [
         k.text(20, 22, "① 사전 훈련: 마스크드 언어 모델", { bold: true, size: 14 }),
         k.cells(20, 40, ["the", "[MASK]", "sat", "on", "[MASK]", "mat"], { cw: 62, size: 11, mono: true, hi: [1, 4] }),

@@ -6,6 +6,7 @@ BOOK.add({
   cards: [
     {
       id: "9.1-mhr", sec: "9.1", title: "모듈화 · 계층화 · 재사용",
+      mine: { img: "my-notes/mhr.jpg", date: "2026-11-26" },
       fig: { h: 226, alt: "같은 구조의 블록을 반복해서 쌓아 모델을 만든다", f: k => {
         const out = [k.oval(50, 100, 34, 24, "입력")];
         ["블록 ①", "블록 ②", "블록 ③"].forEach((b, i) => {
@@ -28,6 +29,7 @@ BOOK.add({
     },
     {
       id: "9.2-residual", sec: "9.2", title: "잔차 연결",
+      mine: { img: "my-notes/residual.jpg", date: "2026-11-26" },
       fig: { h: 220, alt: "입력 x를 블록을 건너뛰어 출력에 더하는 잔차 연결", f: k => [
         k.oval(70, 120, 40, 26, "x"),
         k.arrow(112, 120, 176, 120),
@@ -48,6 +50,7 @@ BOOK.add({
     },
     {
       id: "9.3-batchnorm", sec: "9.3", title: "배치 정규화",
+      mine: { img: "my-notes/batchnorm.jpg", date: "2026-11-26" },
       fig: { h: 214, alt: "들쭉날쭉한 분포를 평균 0, 분산 1로 맞추는 배치 정규화", f: k => [
         k.plot(30, 40, 260, 130, { xl: "값", curves: [{ f: t => 0.85 * Math.exp(-((t - 0.72) ** 2) / 0.006), color: "muted", thick: true }, { f: t => 0.5 * Math.exp(-((t - 0.3) ** 2) / 0.03), color: "muted", dash: true }] }),
         k.ctext(160, 200, "층마다 들쭉날쭉한 분포", { size: 12, color: "muted" }),
@@ -66,6 +69,7 @@ BOOK.add({
     },
     {
       id: "9.4-separable", sec: "9.4", title: "깊이별 분리 합성곱",
+      mine: { img: "my-notes/separable.jpg", date: "2026-11-26" },
       fig: { h: 222, alt: "채널마다 따로 공간 합성곱을 한 뒤 1×1 합성곱으로 채널을 섞는다", f: k => [
         k.text(20, 22, "일반 Conv: 공간 + 채널을 한꺼번에", { size: 13, color: "muted" }),
         k.cube(30, 80, 3, 3, 3, { cw: 18, fill: "orange", backfill: "orange" }),
@@ -88,6 +92,7 @@ BOOK.add({
     },
     {
       id: "9.6-vit", sec: "9.6", title: "비전 트랜스포머 (ViT)",
+      mine: { img: "my-notes/vit.jpg", date: "2026-11-26" },
       fig: { h: 222, alt: "이미지를 패치로 자르고 펼쳐 시퀀스로 만든 뒤 트랜스포머로 처리한다", f: k => [
         k.grid(30, 40, 3, 3, [1, 2, 3, 4, 5, 6, 7, 8, 9], { cw: 40, fill: "orange" }),
         k.ctext(90, 180, "이미지 → 패치", { size: 12, color: "muted" }),

@@ -6,6 +6,7 @@ BOOK.add({
   cards: [
     {
       id: "13.2-temperature", sec: "13.2", title: "온도 예측 문제",
+      mine: { img: "my-notes/temperature.jpg", date: "2026-11-26" },
       fig: { h: 228, alt: "지난 5일 데이터 창으로 24시간 뒤 온도를 예측한다", f: k => [
         k.plot(30, 24, 560, 160, { xl: "시간", yl: "온도",
           bands: [{ from: 0.18, to: 0.62, c: "yellow", label: "입력: 지난 5일 (시간당 1개 = 120 스텝)" }],
@@ -25,6 +26,7 @@ BOOK.add({
     },
     {
       id: "13.3-rnn", sec: "13.3.1", title: "순환 신경망 (RNN)",
+      mine: { img: "my-notes/rnn.jpg", date: "2026-11-26" },
       fig: { h: 232, alt: "RNN 셀이 상태를 다음 타임스텝으로 넘기며 시퀀스를 처리한다", f: k => {
         const out = [k.box(30, 80, 100, 60, "RNN", { fill: "yellow", bold: true }), k.path("M130 96C170 96 170 50 80 50C40 50 50 70 60 78", { color: "red" }),
           k.red(140, 44, "상태", { size: 17 }), k.arrow(80, 182, 80, 142, { label: "x_t", lx: 18, ly: 0 }), k.arrow(80, 78, 80, 70),
@@ -50,6 +52,7 @@ BOOK.add({
     },
     {
       id: "13.3-advanced-rnn", sec: "13.3.4", title: "순환 신경망 고급 기법",
+      mine: { img: "my-notes/advanced-rnn.jpg", date: "2026-11-26" },
       fig: { h: 232, alt: "순환 드롭아웃, 스태킹 RNN, 양방향 RNN 세 가지", f: k => [
         k.text(20, 22, "① 순환 드롭아웃", { bold: true, size: 14 }),
         k.nn(40, 50, 160, 110, [3, 4, 3], { drop: ["1-1", "1-3"] }),

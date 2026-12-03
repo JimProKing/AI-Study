@@ -27,6 +27,7 @@ BOOK.add({
     },
     {
       id: "10.3-gradcam", sec: "10.3", title: "클래스 활성화 히트맵 (Grad-CAM)",
+      mine: { img: "my-notes/gradcam.jpg", date: "2026-11-26" },
       fig: { h: 222, alt: "마지막 합성곱 층의 특성 맵에 클래스 그레이디언트로 가중치를 줘서 히트맵을 만든다", f: k => {
         const heat = [];
         for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) heat.push(Math.max(0, 1 - Math.hypot(i - 2.2, j - 3.4) / 3));
@@ -52,6 +53,7 @@ BOOK.add({
     },
     {
       id: "10.4-latent-space", sec: "10.4", title: "컨브넷의 잠재 공간 시각화",
+      mine: { img: "my-notes/latent-space.jpg", date: "2026-11-26" },
       fig: { h: 226, alt: "분류 층 직전 층의 활성화를 2차원으로 줄여 그리면 비슷한 이미지끼리 모인다", f: k => [
         k.flow(30, [
           { t: "이미지들", shape: "oval", fill: "orange" },
