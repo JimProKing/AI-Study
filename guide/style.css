@@ -88,3 +88,21 @@ blockquote.quiz { border-left-color: var(--blue); background: var(--blue-a); }
 .t-hand { font-family: var(--f-hand); font-weight: 700; } .t-mono { font-family: var(--f-mono); }
 .ah-ink { fill: var(--ink); } .ah-red { fill: var(--red); } .ah-teal { fill: var(--teal); } .ah-muted { fill: var(--muted); } .ah-blue { fill: var(--blue); }
 
+
+/* ── 독학판(build.py --solo) 전용 ── */
+blockquote.trend { border-left-color: #7a5cd6; background: rgba(122,92,214,.09); }
+blockquote.qa { border-left-color: var(--teal); background: rgba(29,122,101,.07); }
+blockquote.hand { border-left-color: var(--red); background: rgba(226,77,92,.07); }
+blockquote.key { border-left-color: #c9a400; background: rgba(205,235,58,.22); }
+blockquote.warn { border-left-color: #f0983a; background: rgba(255,164,72,.13); }
+h2.solo, h2[id^="보강"] { border-top: 2px dashed var(--mint); padding-top: 3mm; }
+/* 구문 강조(pygments 클래스) */
+pre .k, pre .kn, pre .kc, pre .kd, pre .ow { color: #8a3fb5; font-weight: 600; }
+pre .s, pre .s1, pre .s2, pre .sa, pre .sd, pre .si, pre .se { color: #a8501c; }
+pre .c1, pre .c, pre .cm { color: var(--teal); font-style: normal; }
+pre .mi, pre .mf, pre .mh { color: #b02a5b; }
+pre .nf, pre .nc, pre .fm { color: var(--blue); font-weight: 600; }
+pre .nb, pre .bp { color: #20708f; }
+pre .nd { color: #7a5cd6; }
+/* 양쪽 정렬 문단 안에서 인라인 코드의 띄어쓰기가 벌어지지 않게 */
+p > code, li > code, blockquote code { display: inline-block; white-space: pre-wrap; text-align: left; line-height: 1.35; max-width: 100%; }

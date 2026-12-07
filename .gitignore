@@ -3,6 +3,7 @@
 *.epub
 # 예외: 직접 쓴 완독 가이드 PDF
 !guide/dist/keras-deep-learning-study-guide.pdf
+!guide/dist/keras-deep-learning-solo.pdf
 
 # 가이드 빌드 중간 산출물
 guide/.cache/
