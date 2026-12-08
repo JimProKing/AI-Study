@@ -149,7 +149,7 @@ python -m shopmate.server        # http://127.0.0.1:8000
 python -m eval.run_eval          # 평가
 ```
 
-## 8. 숨기지 않고 밝혀 둘 것
+## 8. 참고
 
 - **코드.** 가이드에 실린 예제 코드는 저자가 공개한 노트북([fchollet/deep-learning-with-python-notebooks](https://github.com/fchollet/deep-learning-with-python-notebooks), MIT)의 것이며 주석은 번역서를 따랐다. 책 기준 수치는 본문에 "책 기준"이라고 적었다.
 - **도구.** 그림 그리기, 원고 정리, 프로젝트 구현에 Claude Code를 함께 썼다. 필기는 손으로 했고, 평가 수치는 전부 이 저장소의 스크립트를 실제로 실행해 얻은 것이다(`projects/shopmate/eval/results*.json`).
