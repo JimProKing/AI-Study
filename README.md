@@ -116,7 +116,10 @@
 guide/
   src/chNN.md        완독 가이드 원고 (장별)
   build.py           원고 → PDF
+  tools/build_blog.py  원고 → 블로그용 마크다운 (그림을 글 안에 넣는다)
   dist/              완성된 PDF
+  dist/blog.md       블로그판 한 편 (7.7 MB)
+  dist/blog/         블로그판 다섯 장씩 네 편 (ch01-05 … ch16-20)
 visual-notes/        그림 공책 (웹)
   kit.js             그림 그리는 도구 — 웹과 PDF가 같이 쓴다
   app.js             화면 (장 · 복습 · 내 필기 · 가이드 · 프로젝트)
@@ -134,6 +137,9 @@ projects/
 ```bash
 # 가이드 PDF 다시 만들기 (Python 3.11+, playwright, mistune, pillow)
 python guide/build.py
+
+# 블로그판 다시 만들기 → guide/dist/blog.md, guide/dist/blog/
+python guide/tools/build_blog.py
 
 # ShopMate
 cd projects/shopmate
